@@ -8,7 +8,7 @@ class OnboardingScreen extends StatelessWidget {
     final List<Map<String, String>> slides = [
       {
         "title": "Selamat Datang di Dapurku",
-        "desc": "Temukan resep lezat setiap hari.",
+        "desc": "Temukan resep lezat setiap hari..",
       },
       {
         "title": "Buat Masakanmu Sendiri",
