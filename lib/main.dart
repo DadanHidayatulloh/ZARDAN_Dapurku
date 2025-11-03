@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'pages/home_page.dart';
+import 'pages/splash_page.dart';
 
 void main() {
   runApp(const DapurkuApp());
@@ -13,8 +13,8 @@ class DapurkuApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Dapurku',
-      theme: ThemeData(primarySwatch: Colors.orange),
-      home: HomePage(),
+      theme: ThemeData(primarySwatch: Colors.orange, fontFamily: 'Poppins'),
+      home: const SplashPage(),
     );
   }
 }

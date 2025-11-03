@@ -1,131 +1,83 @@
 import 'package:flutter/material.dart';
 import '../models/resep.dart';
+import '../utils/app_colors.dart';
 
 class DetailResepPage extends StatelessWidget {
   final Resep resep;
-
   const DetailResepPage({super.key, required this.resep});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
       appBar: AppBar(
-        title: Text(resep.nama, style: const TextStyle(color: Colors.white)),
-        backgroundColor: Colors.orange,
-        iconTheme: const IconThemeData(color: Colors.white),
+        title: Text(resep.nama),
+        backgroundColor: AppColors.primary,
       ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Bagian Gambar Resep
-            ClipRRect(
-              borderRadius: const BorderRadius.only(
-                bottomLeft: Radius.circular(25),
-                bottomRight: Radius.circular(25),
-              ),
-              child: Image.asset(
-                resep.gambar,
-                width: double.infinity,
-                height: 250,
-                fit: BoxFit.cover,
-              ),
+            // pastikan resep.gambar valid dan terdaftar di pubspec.yaml
+            Image.asset(
+              resep.gambar,
+              width: double.infinity,
+              height: 220,
+              fit: BoxFit.cover,
             ),
-
-            const SizedBox(height: 16),
-
-            // Bagian Informasi Umum Resep
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                elevation: 4,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        resep.nama,
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        resep.deskripsi,
-                        style: const TextStyle(color: Colors.black87),
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          const Icon(Icons.timer, color: Colors.orange),
-                          const SizedBox(width: 5),
-                          Text(resep.waktu),
-                          const SizedBox(width: 20),
-                          const Icon(
-                            Icons.restaurant_menu,
-                            color: Colors.orange,
-                          ),
-                          const SizedBox(width: 5),
-                          Text(resep.porsi),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            // Bagian Bahan-bahan
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Text(
+                    resep.nama,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(resep.deskripsi),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Icon(Icons.timer, color: AppColors.primary),
+                      const SizedBox(width: 5),
+                      Text(resep.waktu),
+                      const SizedBox(width: 20),
+                      Icon(Icons.restaurant_menu, color: AppColors.primary),
+                      const SizedBox(width: 5),
+                      Text(resep.porsi),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
                   const Text(
                     "Bahan-bahan",
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  ...resep.bahan.map(
-                    (bahan) => ListTile(
+                  // gunakan .toList() agar jelas kita menghasilkan List<Widget>
+                  ...resep.bahan.map((bahan) {
+                    return ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: const Icon(
+                      leading: Icon(
                         Icons.check_circle_outline,
-                        color: Colors.orange,
+                        color: AppColors.primary,
                       ),
                       title: Text(bahan),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            // Bagian Langkah-langkah
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                    );
+                  }).toList(),
+                  const SizedBox(height: 20),
                   const Text(
                     "Langkah-langkah",
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  ...resep.langkah.asMap().entries.map(
-                    (entry) => ListTile(
+                  ...resep.langkah.asMap().entries.map((entry) {
+                    return ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: CircleAvatar(
-                        backgroundColor: Colors.orange,
+                        backgroundColor: AppColors.primary,
                         radius: 12,
                         child: Text(
                           '${entry.key + 1}',
@@ -136,13 +88,11 @@ class DetailResepPage extends StatelessWidget {
                         ),
                       ),
                       title: Text(entry.value),
-                    ),
-                  ),
+                    );
+                  }).toList(),
                 ],
               ),
             ),
-
-            const SizedBox(height: 30),
           ],
         ),
       ),
